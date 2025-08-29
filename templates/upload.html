@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Upload New Image</h2>
+    <form method="post" enctype="multipart/form-data" class="upload-form-container">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="category">Category (optional)</label>
+        <input type="text" id="category" name="category">
+
+        <label for="file">Choose image</label>
+        <input type="file" id="file" name="file" accept="image/*" required>
+
+        <button type="submit">Upload</button>
+    </form>
+</div>
+{% endblock %}

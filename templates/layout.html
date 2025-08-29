@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else "PEA" }}</title>
+    <!-- Import Google fonts for consistent typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Site-wide styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="/">
+                <img src="{{ url_for('static', filename='img/pea_logo.png') }}" alt="PEA Logo" class="logo-image">
+            </a>
+        </div>
+        <nav class="nav-icons">
+            <a href="/" class="nav-item" title="Home">&#8962;</a>
+            <a href="/upload" class="nav-item" title="Upload">&#x2795;</a>
+            <a href="#" class="nav-item" title="Notifications">&#x1F514;</a>
+            {% if user %}
+                <a href="#" class="nav-item" title="Profile">&#128100;</a>
+                <a href="{{ url_for('logout') }}" class="nav-item" title="Logout">&#128682;</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="nav-item" title="Login">&#128274;</a>
+            {% endif %}
+        </nav>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main-content">
+        <header class="topbar">
+            <div class="search-wrapper">
+                <input type="search" id="search-input" placeholder="Search…" aria-label="Search">
+            </div>
+        </header>
+        <div class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    <!-- Application scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

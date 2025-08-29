@@ -1,0 +1,206 @@
+/* Styles specific to the gallery grid and pin modal components. */
+
+/* Gallery container uses CSS columns for masonry layout. */
+/*
+ * Use column‑width instead of a fixed column count so that thumbnails
+ * maintain a consistent width across various screen sizes. The browser
+ * will automatically determine how many columns fit based on the
+ * specified width. This produces a more Pinterest‑like layout where
+ * cards remain compact rather than stretching to fill very wide columns.
+ */
+.gallery {
+  /* Each column will try to be approximately 220px wide. Adjust this
+     value to make cards larger or smaller. */
+  column-width: 220px;
+  column-gap: 1rem;
+  width: 100%;
+}
+/* On small screens, reduce the column width so more cards fit. */
+@media (max-width: 600px) {
+  .gallery {
+    column-width: 180px;
+  }
+}
+
+/* Ensure each card avoids breaking across columns */
+.gallery-card {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.1s;
+}
+.gallery-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Pin modal base container; hidden by default */
+.pin-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2000;
+  transition: opacity 0.2s ease;
+}
+.pin-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Modal content */
+.pin-content {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  max-width: 90%;
+  max-height: 90%;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.pin-content.open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Modal body splits into image and details on larger screens */
+.pin-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 768px) {
+  .pin-body {
+    flex-direction: row;
+  }
+}
+
+/* Image container */
+.pin-image {
+  flex: 1 1 60%;
+  position: relative;
+  overflow: hidden;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.pin-image img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+/* Details panel */
+.pin-details {
+  flex: 1 1 40%;
+  padding: 20px;
+  overflow-y: auto;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+}
+.pin-details h2 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+.pin-details .pin-desc {
+  margin-bottom: 0.5rem;
+  color: #666;
+  line-height: 1.4;
+}
+.pin-details .pin-tags {
+  margin-bottom: 1rem;
+  color: #999;
+  font-size: 0.9rem;
+}
+.pin-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+.pin-action-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background: #e60023;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+.pin-action-button:hover {
+  background: #c4001d;
+}
+
+/* Close button */
+.pin-close-button {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: #666;
+  cursor: pointer;
+  padding: 0;
+}
+.pin-close-button:hover {
+  color: #333;
+}
+
+/* Navigation buttons */
+.pin-nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.3);
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+  transition: background 0.2s ease;
+}
+.pin-nav-button:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+.pin-nav-button.prev {
+  left: 8px;
+}
+.pin-nav-button.next {
+  right: 8px;
+}
+
+/* Responsive layout: on small screens details panel stacks under image */
+@media (max-width: 767px) {
+  .pin-details {
+    flex: none;
+    width: 100%;
+    height: auto;
+    border-top: 1px solid #eee;
+  }
+  .pin-body {
+    flex-direction: column;
+  }
+  .pin-image {
+    flex: none;
+    height: 60vh;
+  }
+}

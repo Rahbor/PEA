@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<main class="gallery"></main>
+<!-- Sentinel element for infinite scroll; when this enters the viewport, more images load -->
+<div id="scroll-sentinel"></div>
+
+<!-- Modal for viewing a single image. Initially hidden; toggled via JavaScript. -->
+<div id="image-modal" aria-modal="true" role="dialog">
+  <div class="modal-inner">
+    <button class="modal-close" aria-label="Close">&times;</button>
+    <img id="modal-img" src="" alt="">
+    <div class="modal-details">
+      <h2 id="modal-title"></h2>
+      <p id="modal-category"></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
